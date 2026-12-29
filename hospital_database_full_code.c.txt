@@ -1,0 +1,441 @@
+#include<stdio.h>
+#include<string.h>
+#include<stdlib.h>
+typedef struct hosp{
+    int patient_id;
+    char patient_name[20];
+    int patient_age;
+    char patient_disease[100];
+    struct hosp *next;
+}sll;
+
+typedef struct queue{
+    int patient_id;
+    char patient_name[20];
+    int patient_age;
+    char patient_disease[100];
+    struct queue *next;
+}que;
+
+typedef struct stack{
+    int patient_id;
+    char patient_name[20];
+    int patient_age;
+    char patient_disease[100];
+    struct stack *next;
+}stack;
+
+stack *top=NULL;
+sll *head=NULL;
+sll *point=NULL;
+que *front=NULL;
+que *rear=NULL;
+int all_patients_added = 0;
+int total_registered_patients_count;
+int total_queue_count = 0;
+void add_register_patient_to_queue();
+void display_count();
+void print();
+void adding_patient();
+void patient_search_by_id();
+void print_menu();
+void remove_patient_from_consultant_queue();
+void consulation_history();
+void print_list_of_patients_in_queue();
+void view_Last_consulated_patient();
+void Record_deletion();
+
+int main()
+{
+    int op;
+ while(1){
+     print_menu();
+     scanf("%d",&op);
+     switch(op){
+     case 1:adding_patient();
+            break;
+    case 2:print();
+            break;
+    case 3:patient_search_by_id();
+           break;
+    case 4:add_register_patient_to_queue();
+           break;
+    case 5:remove_patient_from_consultant_queue();
+          break;
+    case 6:consulation_history();
+          break;
+    case 7:view_Last_consulated_patient();
+          break;
+    case 8:Record_deletion();
+          break;
+    case 9:display_count();
+          break;
+    case 10:print_list_of_patients_in_queue();
+          break;
+    case 11:printf("Existing from the hospital database\n");
+    return 0;
+          break;
+    default:printf("Enter valid choice\n");
+          break;
+ }
+ }
+}
+void print_menu(){
+    printf("=========AIIMS HOSPITAL========\n");
+    printf("Menu editor:\n");
+    printf("1.patient registration\n");
+    printf("2.view registered patients\n");//display all patients
+    printf("3.patient search by id\n");
+    printf("4.Add registered patient to the queue\n");
+    printf("5.Remove patient from consultant queue\n");
+    printf("6.consultation history\n");
+    printf("7.view Last consulated patient\n");
+    printf("8.Record deletion\n");
+    printf("9.system analytics display of total count of registered patients and \npatients in the queue\n");
+   printf("10.print_list_of_patients_in_queue\n");
+   printf("11.quit\n");
+    printf("Enter your choice: ");
+}
+
+
+//1.adding patients
+void adding_patient(){
+sll *node=malloc(sizeof(sll));//creating node
+if(node==NULL){
+    printf("memory is not allocated");
+    return;
+}
+sll *temp;
+printf("ENTER Patent ID");
+scanf("%d",&node->patient_id);
+fflush(stdin);
+printf("Enter the name of the patient:");
+scanf(" %19[^\n]s",node->patient_name);
+printf("Enter the age of the patient:");
+scanf("%d",&node->patient_age);
+printf("Enter the issue of the patient");
+scanf(" %99[^\n]s",node->patient_disease);
+node->next=NULL;
+total_registered_patients_count++;
+if(head==NULL){
+    head=node;
+    if( all_patients_added==1){
+    all_patients_added = 0;
+    point=point->next;
+    }
+}
+else{
+    temp=head;
+   while(temp->next!=NULL){
+       temp=temp->next;
+   }
+    temp->next=node;
+    if( all_patients_added==1){
+    all_patients_added = 0;
+    point=point->next;
+    }
+}
+}
+
+//2.printing all the patients registered
+void print()
+{
+    sll *temp;
+
+    if(head == NULL)
+    {
+        printf("No patients registered\n");
+    }
+    else
+    {
+        temp = head;
+
+        printf("\n");
+        printf("===============================================================\n");
+        printf("%-12s %-20s %-10s %-20s\n",
+               "Patient ID", "Patient Name", "Age", "Disease");
+        printf("===============================================================\n");
+
+        while(temp != NULL)
+        {
+            printf("%-12d %-20s %-10d %-20s\n",
+                   temp->patient_id,
+                   temp->patient_name,
+                   temp->patient_age,
+                   temp->patient_disease);
+
+            temp = temp->next;
+        }
+
+        printf("===============================================================\n");
+    }
+}
+
+//3.patients search by id
+void patient_search_by_id(){
+        sll *temp=head;
+        int flag=0;
+        int id;
+        printf("Enter the id to search:");
+        scanf("%d",&id);
+        if(head==NULL){
+         printf("The id is not found the registered patients are zero\n");
+         return ;
+        }
+        else{
+                  printf("\n");
+        printf("===============================================================\n");
+        printf("%-12s %-20s %-10s %-20s\n",
+               "Patient ID", "Patient Name", "Age", "Disease");
+        printf("===============================================================\n");
+         while(temp!=NULL){
+           if(temp->patient_id==id){
+                  printf("%-12d %-20s %-10d %-20s\n",
+                   temp->patient_id,
+                   temp->patient_name,
+                   temp->patient_age,
+                   temp->patient_disease);
+                  flag=1;
+           }
+           temp=temp->next;
+        }
+         if(flag==0){
+            printf("The id is not found in the registered list\n");
+         }
+         return ;
+
+
+        }
+}
+
+//4.Adding registered patents to queue
+void add_register_patient_to_queue(){
+    if(head == NULL)
+{
+    printf("No patients registered\n");
+    return;
+}
+if(all_patients_added == 1){
+    printf("NO one is there to add in to queue");
+    return;
+}
+if(point==NULL){
+        point=head;
+    }
+    if(point == NULL)
+{
+    printf("No patient available\n");
+    return;
+}
+    que *node;
+    que *temp;
+    node=(que *)malloc(sizeof(que));
+    if(node==NULL){
+        printf("Memory Allocation failed");
+        return ;
+    }
+    node->patient_id=point->patient_id;
+    strcpy(node->patient_name,point->patient_name);
+    node->patient_age=point->patient_age;
+    strcpy(node->patient_disease,point->patient_disease);
+    node->next=NULL;
+    if(front==NULL){
+        front=node;
+        rear=node;
+        printf("patient is added to queue");
+        total_queue_count++;
+        if(point->next!=NULL){
+        point=point->next;
+        }
+        else{
+            all_patients_added = 1;
+        }
+        return ;
+    }
+    else{
+        rear->next=node;
+        rear=node;
+        printf("patient is added to queue");
+        total_queue_count++;
+         if(point->next!=NULL){
+        point=point->next;
+         }
+         else{
+             all_patients_added = 1;
+         }
+    }
+    printf("data added successfully");
+}
+
+
+//5.Remove patient from consultant queue
+void remove_patient_from_consultant_queue(){
+    que *temp;
+    stack *temp1;
+    temp1=(stack*)malloc(sizeof(stack));
+    if(front==NULL){
+        printf("queue is empty\n");
+        return ;
+    }
+    else{
+        temp=front;
+        printf("The patient should go to the doctor is :\n");
+        printf("%d\t",front->patient_id);
+        printf("%s\t",front->patient_name);
+        printf("%d\t",front->patient_age);
+        printf("%s\t\n",front->patient_disease);
+        
+        //adding to the stack 
+        temp1->patient_id=front->patient_id;
+        strcpy(temp1->patient_name,front->patient_name);
+        temp1->patient_age=front->patient_age;
+        strcpy(temp1->patient_disease,front->patient_disease);
+        
+        if(top==NULL){
+            top=temp1;
+        }
+        else{
+         temp1->next=top;
+         top=temp1;
+        }
+        front=front->next;
+        free(temp);
+        total_queue_count--;
+        if(front==NULL){
+            rear=NULL;
+            front=NULL;
+        }
+        temp=NULL;
+        printf("patient is removed from queue");
+    }
+}
+
+//6.consulation_history_like_stack_Data
+void consulation_history(){
+  stack *temp;
+  temp=top;
+  printf("========consulation history of patents========\n");
+ printf("%-12s %-20s %-10s %-20s\n",
+               "Patient ID", "Patient Name", "Age", "Disease");
+        printf("===============================================================\n");
+  if(top==NULL){
+      printf("No history is available in the stack\n");
+      return ;
+  }
+  else{
+      while(temp!=NULL){
+    printf("%-12d %-20s %-10d %-20s\n",
+        temp->patient_id,temp->patient_name,
+        temp->patient_age,temp->patient_disease);
+        temp=temp->next;
+      }
+  }
+}
+
+//7.view_Last_consulated_patient;
+void view_Last_consulated_patient(){
+    stack *temp;
+    temp=top;
+    printf("========Last consulated patient========\n");
+ printf("%-12s %-20s %-10s %-20s\n",
+               "Patient ID", "Patient Name", "Age", "Disease");
+        printf("===============================================================\n");
+  if(top==NULL){
+      printf("consulated patient list is empty\n");
+      return ;
+  }
+  else{
+    printf("%-12d %-20s %-10d %-20s\n",
+        temp->patient_id,temp->patient_name,
+        temp->patient_age,temp->patient_disease);
+        temp=temp->next;
+      }
+}
+//8.Record_deletion_from_system;
+
+void Record_deletion()
+{
+    sll *temp = head;
+    sll *prev = NULL;
+    int id, found = 0;
+
+    printf("Enter patient ID to delete:\n");
+    scanf("%d", &id);
+
+    if(head == NULL)
+    {
+        printf("No patients are registered\n");
+        return;
+    }
+
+    while(temp != NULL)
+    {
+        if(temp->patient_id == id)
+        {
+            found = 1;
+
+            // Case 1: Deleting first node
+            if(prev == NULL)
+            {
+                head = temp->next;
+            }
+            // Case 2: Deleting middle or last node
+            else
+            {
+                prev->next = temp->next;
+            }
+
+            free(temp);
+            total_registered_patients_count--;
+
+            printf("Patient deleted successfully\n");
+            return;
+        }
+
+        prev = temp;
+        temp = temp->next;
+    }
+
+    if(found == 0)
+    {
+        printf("Patient ID not found\n");
+    }
+}
+
+//9.display total registered counts and total patients waiting in the queue
+void display_count(){
+    printf("Total registered patients:%d\n",total_registered_patients_count);
+      printf("Total patients in the queue:%d\n",total_queue_count);
+
+}
+
+// 10. Print list of patients in queue
+void print_list_of_patients_in_queue()
+{
+    que *temp = front;
+
+    printf("\n========== CONSULTATION QUEUE ==========\n");
+
+    if (front == NULL)
+    {
+        printf("Queue is empty!\n");
+        return;
+    }
+
+    printf("+------------+----------------------+------------+----------------------+\n");
+    printf("| Patient ID | Patient Name         | Patient Age| Patient Disease      |\n");
+    printf("+------------+----------------------+------------+----------------------+\n");
+
+    while (temp != NULL)
+    {
+        printf("| %-10d | %-20s | %-10d | %-20s |\n",
+               temp->patient_id,
+               temp->patient_name,
+               temp->patient_age,
+               temp->patient_disease);
+
+        temp = temp->next;
+    }
+
+    printf("+------------+----------------------+------------+----------------------+\n");
+}
