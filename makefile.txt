@@ -1,0 +1,16 @@
+hospital: analytics.o history.o  main.o patient_managment.o queue.o registration.o
+        gcc  analytics.o history.o main.o patient_managment.o queue.o registration.o
+main.o:main.c
+        gcc -c main.c
+analytics.o:analytics.c
+        gcc -c analytics.c
+history.o:history.c
+        gcc -c history.c
+menu.o:menu.c
+        gcc -c menu.c
+patient_managment.o:patient_managment.c
+        gcc -c patient_managment.c
+queue.o:queue.c
+        gcc -c queue.c
+registration.o:registration.c
+        gcc -c registration.c
