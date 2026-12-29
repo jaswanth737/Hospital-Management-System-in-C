@@ -5,7 +5,7 @@ Hospital Management System developed using C programming, implementing Linked Li
 # 🏥 Hospital Management System in C
 
 <p align="center">
-  <img src="assets/readme-banner.png" alt="Hospital Management System Banner" width="100%">
+  <img src="hospital_managment.png" alt="Hospital Management System Banner" width="100%">
 </p>
 
 <p align="center">
